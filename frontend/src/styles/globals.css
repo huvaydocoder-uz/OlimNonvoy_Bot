@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest/wght.css';
+
+/*
+ * Dizayn: yetkazib berish ilovalarining standarti (Yandex Eda / Uzum Tezkor darajasida), premium va xotirjam.
+ * Iliq-neytral kulrang fon, oq kartochkalar, taom suratlari va narxlar oldinda, bitta za'faron rangli brend.
+ * Ilova doim yorug' mavzuda (foydalanuvchi talabi: qora fon yo'q), Telegram tungi rejimida ham.
+ * Brend ranglari src/config/brand.ts dan <html> ga yoziladi (--brand, --on-brand, --brand-soft, --brand-ink).
+ */
+:root {
+  --ground: #f4f4f2;
+  --surface: #ffffff;
+  --tile: #f1f0ec;
+  --ink: #17181a;
+  --ink-2: #6b6c70;
+  --line: #e6e5e1;
+  --sale: #d92d27;
+  --ok: #127a42;
+  --track: #cfcec9;
+  --scrim: rgb(23 24 26 / 0.42);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-tile: var(--tile);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-sale: var(--sale);
+  --color-ok: var(--ok);
+  --color-brand: var(--brand, #ffc21a);
+  --color-on-brand: var(--on-brand, #1c1a14);
+  --color-brand-soft: var(--brand-soft, #fff4d6);
+  --color-brand-ink: var(--brand-ink, #8a5a00);
+
+  /* Onest — lotin va kirill yozuvlari uchun bitta shrift */
+  --font-sans: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Ikki soya: float — suzib turgan elementlar (savatcha paneli, toast), thumb — surat yoki trek ustidagi kichik boshqaruvlar */
+  --shadow-float: 0 10px 30px -12px rgb(23 24 26 / 0.28), 0 2px 6px -2px rgb(23 24 26 / 0.08);
+  --shadow-thumb: 0 1px 3px rgb(23 24 26 / 0.16), 0 1px 1px rgb(23 24 26 / 0.06);
+}
+
+@theme {
+  --animate-sheet-up: sheet-up 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-pop-in: pop-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-story: story-progress linear forwards;
+  --animate-rise: rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-bar-in: bar-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes story-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes bar-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    scrollbar-color: var(--track) transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  textarea {
+    font-size: 16px; /* iOS zoom bo'lmasligi uchun */
+    caret-color: var(--ink);
+  }
+  ::selection {
+    background: var(--brand-soft, #fff4d6);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Telegram to'liq ekran rejimi (bot ro'yxatidagi "Open" tugmasi): tepada status bar va Telegram'ning
+ * "Close" / "⋯" tugmalari ilova ustida suzib turadi. --app-top / --app-bottom — shu joylar (TelegramProvider o'rnatadi,
+ * oddiy rejimda 0).
+ */
+:root {
+  --app-top: 0px;
+  --app-bottom: 0px;
+}
+body {
+  padding-top: var(--app-top);
+}
+
+/* Pastki xavfsiz joy: iPhone "home indicator" / Android navigatsiya paneli */
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), var(--app-bottom), 0.5rem);
+}
+
+/* To'liq ekranli qatlamlar (xarita, onboarding, ...) — Telegram tugmalari ostidan boshlanadi */
+@utility pt-app {
+  padding-top: var(--app-top);
+}
+
+/* Narxlar va raqamlar. Onest'ning tabular "1" raqami keng bo'sh joy qoldiradi ("1 79 000"), shuning uchun proporsional raqamlar */
+@utility price {
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -0.01em;
+}

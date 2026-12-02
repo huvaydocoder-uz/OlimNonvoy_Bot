@@ -1,0 +1,113 @@
+{
+  "currency": "so'm",
+  "language": {
+    "choose": "🌐 Выберите язык\n🌐 Tilni tanlang",
+    "changed": "✅ Til o'zgartirildi: O'zbekcha 🇺🇿"
+  },
+  "start": {
+    "welcome": "Assalomu alaykum, <b>{name}</b>! 👋\n\n🍞 <b>Olim Nonvoy</b> — har kuni tandirdan yangi non.\nPatir va kunjutli bulochkalar — issiq holda, Toshkent bo'ylab yetkazib beramiz.",
+    "openMenu": "Katalogni ochish uchun tugmani bosing 👇"
+  },
+  "buttons": {
+    "menu": "🍞 Katalog",
+    "openApp": "🍞 Katalogni ochish",
+    "orders": "🛒 Buyurtmalarim",
+    "language": "🌐 Tilni o'zgartirish",
+    "contact": "📞 Aloqa",
+    "sharePhone": "📱 Raqamni yuborish"
+  },
+  "menuButton": "Katalog",
+  "contact": {
+    "info": "🍞 <b>Olim Nonvoy</b> — har kuni tandirdan yangi non.\n🚚 Toshkent bo'ylab yetkazib beramiz.{phoneLine}",
+    "phoneLine": "\n📞 Telefon: <b>{phone}</b>"
+  },
+  "phone": {
+    "saved": "✅ Telefon raqamingiz saqlandi: {phone}"
+  },
+  "orders": {
+    "title": "🧾 <b>So'nggi buyurtmalaringiz:</b>",
+    "empty": "Sizda hali buyurtmalar yo'q. Katalogga kiring! 🍞",
+    "item": "#{id} • {date}\n{total} so'm • {status}"
+  },
+  "status": {
+    "new": "🆕 Yangi",
+    "confirmed": "👨‍🍳 Tayyorlanmoqda",
+    "delivering": "🚴 Yo'lda",
+    "completed": "✅ Yetkazildi",
+    "cancelled": "❌ Bekor qilindi"
+  },
+  "paymentStatus": {
+    "pending": "⏳ Kutilmoqda",
+    "paid": "✅ To'langan",
+    "failed": "❌ Xatolik",
+    "awaitingReceipt": "⏳ chek kutilmoqda",
+    "review": "🧾 chek tekshirilmoqda"
+  },
+  "payment": {
+    "cash": "💵 Naqd pul",
+    "payme_click": "💳 Payme / Click",
+    "card": "💳 Karta orqali (o'tkazma)"
+  },
+  "order": {
+    "created": "✅ Buyurtmangiz <b>#{id}</b> qabul qilindi!\n\n💰 Jami: <b>{total} so'm</b>\n💳 To'lov: {payment}\n📍 Manzil: {address}\n\nYetkazib berish vaqtini aniqlash uchun tez orada bog'lanamiz.",
+    "awaitingPayment": "🧾 Buyurtma <b>#{id}</b> yaratildi. To'lovni yakunlang — so'ng buyurtma tayyorlashga yuboriladi.",
+    "paid": "💳 To'lov qabul qilindi! Buyurtma <b>#{id}</b> tayyorlashga yuborildi.",
+    "statusChanged": "📦 Buyurtma <b>#{id}</b> holati: {status}"
+  },
+  "invoice": {
+    "title": "Buyurtma #{id}",
+    "description": "Olim Nonvoy: {count} ta mahsulot",
+    "label": "Buyurtma uchun to'lov"
+  },
+  "admin": {
+    "newOrder": "🔔 <b>Yangi buyurtma #{id}</b>",
+    "customer": "👤 Mijoz",
+    "phone": "📱 Telefon",
+    "address": "📍 Manzil",
+    "comment": "💬 Izoh",
+    "items": "🍞 Buyurtma",
+    "bump": "Qo'shimcha taklif",
+    "total": "💰 Jami",
+    "payment": "💳 To'lov",
+    "status": "📦 Holat",
+    "confirm": "✅ Qabul qilish",
+    "deliver": "🚴 Yo'lga chiqdi",
+    "complete": "🏁 Yetkazildi",
+    "cancel": "❌ Bekor qilish",
+    "notAllowed": "Bu amal faqat adminlar uchun",
+    "updated": "Holat yangilandi",
+    "chatId": "🆔 Bu chat ID si: <code>{id}</code>\nBuyurtmalar shu yerga tushishi uchun uni serverdagi <b>ADMIN_CHAT_ID</b> ga yozing.",
+    "map": "🗺 Xarita",
+    "openMap": "Yandex Xaritalarda ochish",
+    "panelText": "⚙️ Olim Nonvoy admin paneli: mahsulotlar, narxlar, rasmlar, buyurtmalar va statistika.\nTugmani bosing — Telegram ichida parolsiz ochiladi.",
+    "panelButton": "⚙️ Admin panelni ochish",
+    "panelGroup": "⚙️ Admin panel bot bilan shaxsiy chatda ochiladi — tugmani bosing.",
+    "panelDenied": "⛔ Admin panel faqat do'kon egasi uchun.\nSizning Telegram ID: {id}",
+    "passwordPrompt": "🔑 Admin parolini kiriting (shu xabarga javob qilib):",
+    "passwordWrong": "❌ Parol noto'g'ri. Qayta urinish uchun /admin yuboring.",
+    "passwordLocked": "⏳ Juda ko'p urinish. 15 daqiqadan so'ng qayta urinib ko'ring.",
+    "passwordOk": "✅ Siz admin sifatida kirdingiz. Yangi buyurtmalar va to'lov cheklari endi sizga keladi.\nChiqish — /logout",
+    "loggedOut": "👋 Siz admin paneldan chiqdingiz. Buyurtmalar endi sizga kelmaydi.",
+    "notAdmin": "Siz admin emassiz. Kirish uchun — /admin"
+  },
+  "errors": {
+    "generic": "😔 Xatolik yuz berdi. Iltimos, keyinroq urinib ko'ring.",
+    "orderNotFound": "Buyurtma topilmadi",
+    "alreadyPaid": "Bu buyurtma allaqachon to'langan"
+  },
+  "unknown": "Buyurtma berish uchun «🍞 Katalog» tugmasini bosing 👇",
+  "cardPayment": {
+    "instructions": "💳 <b>#{id} buyurtmani karta orqali to'lash</b>\n\n<b>{total} so'm</b>ni quyidagi kartaga o'tkazing:\n<code>{card}</code>{holder}{bank}\n\n📎 To'lovdan so'ng shu yerga <b>chek skrinshotini</b> yuboring — tekshirib, buyurtmani tasdiqlaymiz.\n<i>Nusxa olish uchun karta raqamini bosing.</i>",
+    "received": "✅ Chek qabul qilindi! <b>#{id}</b> buyurtma to'lovini tekshiryapmiz — odatda bir necha daqiqa.",
+    "noOrder": "🤔 Karta orqali to'lov kutilayotgan buyurtma yo'q. Katalogda buyurtma bering va «Karta orqali»ni tanlang.",
+    "approved": "✅ <b>#{id}</b> buyurtma to'lovi tasdiqlandi! Buyurtma tayyorlanmoqda — tez orada yetkazamiz.",
+    "declined": "❌ <b>#{id}</b> buyurtma to'lovi tasdiqlanmadi. Summa va karta raqamini tekshirib, chekni qayta yuboring — yoki qo'ng'iroq qiling: {phone}",
+    "adminTitle": "🧾 <b>#{id} buyurtma cheki</b>",
+    "approve": "✅ To'lovni tasdiqlash",
+    "decline": "❌ Rad etish",
+    "approvedMark": "✅ <b>To'lov tasdiqlandi</b>",
+    "declinedMark": "❌ <b>To'lov rad etildi</b> — mijoz chekni qayta yuborishi mumkin",
+    "alreadyPaid": "Bu buyurtma allaqachon to'langan",
+    "declinedNoPhone": "❌ <b>#{id}</b> buyurtma to'lovi tasdiqlanmadi. Summa va karta raqamini tekshirib, chekni qayta yuboring."
+  }
+}
