@@ -21,7 +21,7 @@ export const olim: BrandConfig = {
     brandInk: '#7A3810',
   },
   chrome: '#F6F3EE',
-  botUsername: 'olim_nonvoy_bot',
+  botUsername: 'non_muqaddas_bot',
   contacts: { phone: '+998 90 996 51 61', telegram: 'KATTAOLIM', instagram: '' },
   promises: [
     { icon: 'flame', text: { ru: 'Свежий хлеб из тандыра каждый день', uz: 'Har kuni tandirdan yangi non' } },

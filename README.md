@@ -3,7 +3,7 @@
 Olim Nonvoy (Toshkent) uchun Telegram bot va Telegram Mini App: tandir noni katalogi, savatcha, xaritada manzil,
 naqd yoki kartaga o'tkazma bilan buyurtma, admin panel. Standart til — o'zbek (foydalanuvchi rus tiliga o'tishi mumkin).
 
-- Bot: [@olim_nonvoy_bot](https://t.me/olim_nonvoy_bot)
+- Bot: [@non_muqaddas_bot](https://t.me/non_muqaddas_bot)
 - Mini App: https://olim-nonvoy.vercel.app
 - API: https://olim-nonvoy-api.vercel.app
 
