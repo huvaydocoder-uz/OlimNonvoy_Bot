@@ -9,6 +9,7 @@
  *  PATCH /api/me          — til / telefon / manzil         (initData)
  *  GET   /api/orders      — foydalanuvchi buyurtmalari     (initData)
  *  POST  /api/orders      — yangi buyurtma                 (initData)
+ *  POST  /api/orders/:id/receipt — kartaga o'tkazma cheki (rasm, initData)
  */
 const express = require('express');
 const config = require('../config/default');
@@ -17,7 +18,8 @@ const { sequelize } = require('../database/connection');
 const { webAppAuth } = require('../middlewares/auth.middleware');
 const { SUPPORTED_LANGUAGES } = require('../utils/i18n');
 const cartController = require('../controllers/cartController');
-const { getCard, refreshSettings } = require('../utils/settings');
+const { getCards, refreshSettings } = require('../utils/settings');
+const { forwardReceiptToAdmins } = require('../controllers/paymentController');
 const logger = require('../utils/logger');
 
 const router = express.Router();
@@ -55,8 +57,8 @@ router.get(
     res.json({
       currency: 'UZS',
       paymentMethods: cartController.availablePaymentMethods(),
-      // Kartaga o'tkazma rekvizitlari (buyurtmadan keyin mijozga ko'rsatiladi)
-      card: getCard(),
+      // Kartaga o'tkazma rekvizitlari, 3 tagacha (buyurtmadan keyin mijozga ko'rsatiladi)
+      cards: getCards(),
       bump: bumpProduct ? { product: bumpProduct.toPublicJSON(), price: config.order.bumpPrice ?? bumpProduct.price } : null,
     });
   }),
@@ -143,6 +145,37 @@ router.post(
   handle(async (req, res) => {
     const { order, invoiceUrl } = await cartController.createOrder(req.user, req.lang, req.body);
     res.status(201).json({ order: order.toPublicJSON(), invoiceUrl });
+  }),
+);
+
+// Chek rasmi: tarkibiga qarab tekshiriladi (sarlavhaga ishonmaymiz)
+const isImage = (b) =>
+  (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) ||
+  b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) ||
+  (b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP');
+
+/**
+ * Kartaga o'tkazma cheki — Mini App'dan (botga o'tmasdan). Rasm adminlarga tasdiqlash tugmalari bilan yuboriladi.
+ * Vercel so'rov tanasi chegarasi ~4.5 MB — frontend rasmni oldindan kichraytiradi.
+ */
+router.post(
+  '/orders/:id/receipt',
+  webAppAuth,
+  express.raw({ type: ['image/jpeg', 'image/png', 'image/webp'], limit: '4mb' }),
+  handle(async (req, res) => {
+    const order = await Order.findOne({ where: { id: Number(req.params.id) || 0, userId: req.user.id } });
+    if (!order) return res.status(404).json({ error: 'ORDER_NOT_FOUND' });
+    if (order.paymentMethod !== 'card') return res.status(400).json({ error: 'NOT_CARD_PAYMENT' });
+    if (order.paymentStatus === 'paid') return res.status(409).json({ error: 'ALREADY_PAID' });
+    if (['cancelled', 'completed'].includes(order.status)) return res.status(409).json({ error: 'ORDER_CLOSED' });
+
+    const body = req.body;
+    if (!Buffer.isBuffer(body) || body.length < 100 || !isImage(body)) return res.status(400).json({ error: 'INVALID_IMAGE' });
+
+    const full = await cartController.loadOrder(order.id);
+    const delivered = await forwardReceiptToAdmins(full, { buffer: body });
+    if (!delivered) return res.status(503).json({ error: 'RECEIPT_NOT_DELIVERED' });
+    return res.json({ order: full.toPublicJSON() });
   }),
 );
 

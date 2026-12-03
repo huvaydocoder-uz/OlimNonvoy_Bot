@@ -14,8 +14,8 @@
  *  GET    /api/admin/stats?days=30    — statistika (Toshkent vaqti bilan)
  *  PATCH  /api/admin/orders/:id/payment — kartaga o'tkazma chekini tasdiqlash / rad etish { approve }
  *  GET    /api/admin/orders/:id/receipt — chek rasmi (Telegram'dan)
- *  GET    /api/admin/settings          — sozlamalar (to'lov kartasi)
- *  PUT    /api/admin/settings          — saqlash
+ *  GET    /api/admin/settings          — sozlamalar (to'lov kartalari, 3 tagacha)
+ *  PUT    /api/admin/settings          — saqlash { cards: [{ number, holder, bank, type }] }
  */
 const crypto = require('crypto');
 const express = require('express');
@@ -25,7 +25,7 @@ const { sequelize } = require('../database/connection');
 const { info, login, telegramLogin, adminAuth } = require('../middlewares/admin.middleware');
 const cartController = require('../controllers/cartController');
 const bot = require('../core/bot');
-const { getSettings, saveSettings, refreshSettings } = require('../utils/settings');
+const { getSettings, saveCards, refreshSettings, MAX_CARDS, CARD_TYPES } = require('../utils/settings');
 const { TRANSITIONS } = require('../controllers/adminController');
 const logger = require('../utils/logger');
 
@@ -341,18 +341,27 @@ router.get(
 router.put(
   '/settings',
   handle(async (req, res) => {
-    const body = req.body || {};
-    const patch = {};
-    if (body.cardNumber !== undefined) {
-      const digits = String(body.cardNumber).replace(/\D/g, '');
-      // Uzcard / Humo / Visa — 16 raqam; bo'sh — kartaga o'tkazma o'chiriladi
-      if (digits && digits.length !== 16) throw new InputError('INVALID_CARD', 'cardNumber');
-      patch.cardNumber = digits;
-    }
-    if (body.cardHolder !== undefined) patch.cardHolder = text(body.cardHolder, 'cardHolder', 60);
-    if (body.cardBank !== undefined) patch.cardBank = text(body.cardBank, 'cardBank', 60);
-    const settings = await saveSettings(patch);
-    logger.info(`Admin: sozlamalar yangilandi (${Object.keys(patch).join(', ')})`);
+    const { cards } = req.body || {};
+    if (!Array.isArray(cards)) throw new InputError('INVALID_CARDS', 'cards');
+    // Bo'sh ro'yxat — kartaga o'tkazma o'chiriladi
+    if (cards.length > MAX_CARDS) throw new InputError('TOO_MANY_CARDS', 'cards');
+    const seen = new Set();
+    const clean = cards.map((card, index) => {
+      const number = String(card?.number ?? '').replace(/\D/g, '');
+      // Uzcard / Humo / Visa — 16 raqam
+      if (number.length !== 16) throw new InputError('INVALID_CARD', `cards.${index}.number`);
+      if (seen.has(number)) throw new InputError('DUPLICATE_CARD', `cards.${index}.number`);
+      seen.add(number);
+      if (!CARD_TYPES.includes(card.type)) throw new InputError('INVALID_CARD_TYPE', `cards.${index}.type`);
+      return {
+        number,
+        type: card.type,
+        holder: text(card.holder, `cards.${index}.holder`, 60),
+        bank: text(card.bank, `cards.${index}.bank`, 60),
+      };
+    });
+    const settings = await saveCards(clean);
+    logger.info(`Admin: to'lov kartalari yangilandi (${clean.length} ta)`);
     res.json({ settings });
   }),
 );

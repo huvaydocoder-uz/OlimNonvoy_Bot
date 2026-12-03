@@ -27,7 +27,7 @@ export const canAuthenticate = () => Boolean(getInitData());
 
 async function request<T>(path: string, init: RequestInit = {}, auth = false): Promise<T> {
   const headers = new Headers(init.headers);
-  if (init.body) headers.set('Content-Type', 'application/json');
+  if (typeof init.body === 'string') headers.set('Content-Type', 'application/json');
   if (auth) {
     const initData = getInitData();
     if (!initData) throw new ApiError('UNAUTHORIZED', 401);
@@ -64,4 +64,12 @@ export const api = {
       { method: 'POST', body: JSON.stringify(payload) },
       true,
     ),
+
+  /** Kartaga o'tkazma cheki (kichraytirilgan JPEG) — adminlarga tasdiqlash uchun yuboriladi */
+  uploadReceipt: (orderId: number, image: Blob) =>
+    request<{ order: Order }>(
+      `/orders/${orderId}/receipt`,
+      { method: 'POST', body: image, headers: { 'Content-Type': image.type || 'image/jpeg' } },
+      true,
+    ).then((res) => res.order),
 };

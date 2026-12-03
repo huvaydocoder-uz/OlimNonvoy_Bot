@@ -106,7 +106,7 @@
       "payme_click": "Payme / Click",
       "payme_clickHint": "Karta orqali onlayn",
       "card": "Karta orqali (o'tkazma)",
-      "cardHint": "Uzcard / Humo — o'tkazing va chekni botga yuboring"
+      "cardHint": "Uzcard / Humo / Visa — o'tkazing va chekni yuklang"
     },
     "soon": "Tez orada",
     "subtotal": "Mahsulotlar",
@@ -145,7 +145,13 @@
     "generic": "Xatolik yuz berdi. Qayta urinib ko'ring",
     "INVALID_PHONE": "Kuryer bog'lanishi uchun telefon raqamini kiriting",
     "TOO_MANY_ORDERS": "Juda ko'p buyurtma. Birozdan keyin qayta urinib ko'ring",
-    "ORDER_DESK_OFFLINE": "Buyurtma qabul qilish vaqtincha to'xtatilgan. Keyinroq urinib ko'ring"
+    "ORDER_DESK_OFFLINE": "Buyurtma qabul qilish vaqtincha to'xtatilgan. Keyinroq urinib ko'ring",
+    "INVALID_IMAGE": "Rasmni o'qib bo'lmadi. Chek skrinshotini (JPG yoki PNG) tanlang",
+    "ALREADY_PAID": "Bu buyurtma allaqachon to'langan",
+    "ORDER_CLOSED": "Bu buyurtma yopilgan",
+    "ORDER_NOT_FOUND": "Buyurtma topilmadi",
+    "NOT_CARD_PAYMENT": "Bu buyurtma karta orqali to'lanmaydi",
+    "RECEIPT_NOT_DELIVERED": "Chekni yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring yoki botda yuboring"
   },
   "profile": {
     "title": "Profil",
@@ -160,7 +166,10 @@
     "openInTelegram": "Buyurtmalar tarixini ko'rish uchun ilovani Telegram orqali oching",
     "items": "{count} ta mahsulot",
     "saved": "Saqlandi",
-    "save": "Saqlash"
+    "save": "Saqlash",
+    "support": "Biz bilan aloqa",
+    "supportTelegram": "Telegram",
+    "supportPhone": "Telefon"
   },
   "status": {
     "new": "Yangi",
@@ -205,17 +214,29 @@
   },
   "cardPay": {
     "title": "Buyurtmani to'lang",
-    "text": "Summani kartaga o'tkazing va chek skrinshotini botga yuboring — tekshirib, buyurtmani tasdiqlaymiz.",
+    "text": "Summani kartaga o'tkazing va chek skrinshotini shu yerda yuklang — tekshirib, buyurtmani tasdiqlaymiz.",
+    "textMany": "Summani quyidagi kartalardan istalgan biriga o'tkazing va chek skrinshotini shu yerda yuklang.",
     "amount": "To'lov summasi",
     "card": "Karta raqami",
     "holder": "Qabul qiluvchi",
     "copy": "Nusxa olish",
+    "copyNumber": "Karta raqamini nusxalash",
     "copied": "Karta raqami nusxalandi",
+    "copiedShort": "Nusxalandi",
+    "swipeHint": "Boshqa kartani ko'rish uchun suring · kartani bosib nusxa oling",
+    "tapHint": "Kartani bosib ham nusxa olishingiz mumkin",
     "step1": "{price}ni kartaga o'tkazing",
-    "step2": "Chek skrinshotini oling",
-    "step3": "Uni bot chatiga yuboring — rekvizitlar u yerda ham bor",
-    "sendReceipt": "Chekni botga yuborish",
+    "step2": "To'lov chekining skrinshotini oling",
+    "step3": "«Chekni yuklash»ni bosib, skrinshotni tanlang",
+    "uploadReceipt": "Chekni yuklash",
+    "uploading": "Yuklanmoqda…",
+    "reupload": "Boshqa chek yuklash",
+    "sentTitle": "Chek yuborildi",
+    "sentText": "To'lovni tekshiryapmiz — odatda bir necha daqiqa. Tasdiqlangach botga xabar keladi.",
+    "declined": "Oldingi chek tasdiqlanmadi. Summa va karta raqamini tekshirib, chekni qayta yuklang.",
+    "sendInBot": "Botda yuborish",
     "later": "Keyinroq to'layman",
-    "copiedShort": "Nusxalandi"
+    "payNow": "Kartaga to'lash · chek yuklash",
+    "sendReceipt": "Chekni botga yuborish"
   }
 }

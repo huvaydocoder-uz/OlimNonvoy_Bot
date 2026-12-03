@@ -11,7 +11,7 @@ const { t, DEFAULT_LANGUAGE } = require('../utils/i18n');
 const { formatPrice, escapeHtml } = require('../utils/format');
 const { adminOrderKeyboard, openAppKeyboard } = require('../utils/keyboards');
 const logger = require('../utils/logger');
-const { getCard, refreshSettings } = require('../utils/settings');
+const { getCards, refreshSettings } = require('../utils/settings');
 const { adminRecipients } = require('../utils/admins');
 
 /** API javobida qaytariladigan biznes xatolik */
@@ -60,8 +60,8 @@ function checkRateLimit(userId) {
 /** Hozir faol bo'lgan to'lov usullari */
 function availablePaymentMethods() {
   const methods = ['cash'];
-  // Kartaga o'tkazma — admin panelda karta raqami saqlangan bo'lsa
-  if (getCard()) methods.push('card');
+  // Kartaga o'tkazma — admin panelda kamida bitta karta saqlangan bo'lsa
+  if (getCards().length) methods.push('card');
   if (config.payments.providerToken) methods.push('payme_click');
   return methods;
 }
@@ -367,17 +367,31 @@ async function updateOrderStatus(orderId, status) {
 
 // ------------------------------------------------------------------ Kartaga o'tkazma (chek bilan)
 
-/** Mijozga: karta raqami, summa va "chek skrinshotini yuboring" */
+const CARD_TYPE_LABELS = { uzcard: 'Uzcard', humo: 'Humo', visa: 'Visa' };
+
+/** Botdagi kartalar bloki: har biri — turi, raqami (bosib nusxa olinadi), egasi va banki */
+function formatCardsBlock(cards) {
+  return cards
+    .map((card) => {
+      const owner = [card.holder && `👤 ${escapeHtml(card.holder)}`, card.bank && `🏦 ${escapeHtml(card.bank)}`]
+        .filter(Boolean)
+        .join(' · ');
+      return [`💳 <b>${CARD_TYPE_LABELS[card.type] || 'Karta'}</b>`, `<code>${card.number}</code>`, owner || null]
+        .filter(Boolean)
+        .join('\n');
+    })
+    .join('\n\n');
+}
+
+/** Mijozga: kartalar, summa va "chek skrinshotini yuboring" */
 async function sendCardInstructions(order) {
   await refreshSettings();
-  const card = getCard();
-  if (!card) return;
-  await notifyUser(order.user, 'cardPayment.instructions', {
+  const cards = getCards();
+  if (!cards.length) return;
+  await notifyUser(order.user, cards.length > 1 ? 'cardPayment.instructionsMany' : 'cardPayment.instructions', {
     id: order.id,
     total: formatPrice(order.total),
-    card: card.number,
-    holder: card.holder ? `\n👤 ${escapeHtml(card.holder)}` : '',
-    bank: card.bank ? `\n🏦 ${escapeHtml(card.bank)}` : '',
+    cards: formatCardsBlock(cards),
   });
 }
 

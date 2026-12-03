@@ -22,7 +22,7 @@ export const olim: BrandConfig = {
   },
   chrome: '#F6F3EE',
   botUsername: 'olim_nonvoy_bot',
-  contacts: { phone: '', telegram: '', instagram: '' },
+  contacts: { phone: '+998 90 996 51 61', telegram: 'KATTAOLIM', instagram: '' },
   promises: [
     { icon: 'flame', text: { ru: 'Свежий хлеб из тандыра каждый день', uz: 'Har kuni tandirdan yangi non' } },
     { icon: 'truck', text: { ru: 'Доставка по Ташкенту', uz: "Toshkent bo'ylab yetkazib beramiz" } },

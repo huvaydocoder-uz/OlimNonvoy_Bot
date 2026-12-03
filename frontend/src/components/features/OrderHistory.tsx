@@ -2,7 +2,8 @@
 
 /** Profil sahifasidagi buyurtmalar tarixi */
 import { useEffect, useState } from 'react';
-import { Receipt } from 'lucide-react';
+import { CreditCard, Receipt } from 'lucide-react';
+import { OrderSuccess } from './OrderSuccess';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useI18n } from '@/hooks/useI18n';
 import { api, canAuthenticate } from '@/lib/api';
@@ -20,6 +21,10 @@ const STATUS_STYLES: Record<OrderStatus, string> = {
 export function OrderHistory() {
   const { t, lang, price } = useI18n();
   const [orders, setOrders] = useState<Order[] | null>(null);
+  // Karta orqali to'lanmagan buyurtma: to'lov ekrani (kartalar va chek yuklash)
+  const [paying, setPaying] = useState<Order | null>(null);
+  const replaceOrder = (updated: Order) =>
+    setOrders((list) => list?.map((order) => (order.id === updated.id ? { ...order, ...updated } : order)) ?? list);
   const authenticated = canAuthenticate();
 
   useEffect(() => {
@@ -42,11 +47,18 @@ export function OrderHistory() {
   }
 
   return (
+    <>
     <ul className="divide-y divide-line overflow-hidden rounded-[20px] bg-surface">
       {orders.map((order) => {
         const names = order.items.map((line) => (lang === 'ru' ? line.nameRu : line.nameUz)).join(', ');
         const count = order.items.reduce((sum, line) => sum + line.quantity, 0);
         const awaitingPayment = order.paymentMethod !== 'cash' && order.paymentStatus !== 'paid' && order.status !== 'cancelled';
+        // Chek hali yuborilmagan yoki rad etilgan — to'lash tugmasi
+        const canPayByCard =
+          order.paymentMethod === 'card' &&
+          awaitingPayment &&
+          order.status !== 'completed' &&
+          (!order.hasReceipt || order.paymentStatus === 'failed');
         return (
           <li key={order.id} className="px-4 py-3.5">
             <div className="flex items-center justify-between gap-2">
@@ -66,9 +78,28 @@ export function OrderHistory() {
               </span>
               <span className="price text-[15px] font-semibold text-ink">{price(order.total)}</span>
             </div>
+            {canPayByCard && (
+              <button
+                type="button"
+                onClick={() => setPaying(order)}
+                className="mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-brand-soft text-[14px] font-semibold text-brand-ink transition-transform duration-200 active:scale-[0.98]"
+              >
+                <CreditCard size={17} />
+                {t('cardPay.payNow')}
+              </button>
+            )}
           </li>
         );
       })}
     </ul>
+    <OrderSuccess
+      order={paying}
+      onClose={() => setPaying(null)}
+      onUpdated={(updated) => {
+        replaceOrder(updated);
+        setPaying((current) => (current ? { ...current, ...updated } : current));
+      }}
+    />
+    </>
   );
 }

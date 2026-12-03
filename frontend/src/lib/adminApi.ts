@@ -86,10 +86,17 @@ export interface AdminStats {
   topProducts: { productId: number; name: string; nameUz?: string | null; quantity: number; revenue: number }[];
 }
 
+/** To'lov kartasi: number — 16 raqam (bo'shliqsiz) */
+export interface ShopCard {
+  number: string;
+  holder: string;
+  bank: string;
+  type: 'uzcard' | 'humo' | 'visa';
+}
+
 export interface ShopSettings {
-  cardNumber: string;
-  cardHolder: string;
-  cardBank: string;
+  /** Kartaga o'tkazma uchun kartalar, 3 tagacha. Bo'sh — "Karta orqali" usuli o'chiq */
+  cards: ShopCard[];
 }
 
 export class AdminApiError extends Error {
@@ -216,6 +223,9 @@ export function adminErrorText(error: unknown): string {
     TOO_LONG: at('Слишком длинный текст', 'Matn juda uzun'),
     INVALID_STATUS: at('Статус уже изменён — обновите список', "Holat allaqachon o'zgargan — ro'yxatni yangilang"),
     INVALID_CARD: at('Номер карты — 16 цифр', 'Karta raqami — 16 ta raqam'),
+    DUPLICATE_CARD: at('Эта карта уже добавлена', "Bu karta allaqachon qo'shilgan"),
+    TOO_MANY_CARDS: at('Можно добавить не больше 3 карт', "3 tadan ortiq karta qo'shib bo'lmaydi"),
+    INVALID_CARD_TYPE: at('Выберите тип карты: Uzcard, Humo или Visa', 'Karta turini tanlang: Uzcard, Humo yoki Visa'),
     RECEIPT_UNAVAILABLE: at('Не удалось загрузить чек', 'Chek yuklanmadi'),
     NOT_CARD_PAYMENT: at('Этот заказ не оплачивается картой', "Bu buyurtma karta orqali to'lanmaydi"),
   };

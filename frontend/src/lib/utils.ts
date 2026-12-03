@@ -43,3 +43,26 @@ export const formatDate = (iso: string, lang: Lang) => {
   const month = MONTHS[lang][date.getMonth()];
   return lang === 'ru' ? `${date.getDate()} ${month}, ${time}` : `${date.getDate()}-${month}, ${time}`;
 };
+
+/** Matnni nusxalash: Clipboard API, bo'lmasa (eski Android WebView) — yashirin textarea orqali */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}

@@ -83,7 +83,13 @@ async function openMenu(ctx) {
 /** "📞 Aloqa" */
 async function contactInfo(ctx) {
   const phone = escapeHtml(config.bot.supportPhone);
-  await ctx.reply(ctx.t('contact.info', { phone, phoneLine: phone ? ctx.t('contact.phoneLine', { phone }) : '' }), {
+  // https://t.me/KATTAOLIM -> @KATTAOLIM (Telegram o'zi bosiladigan havolaga aylantiradi)
+  const username = /t\.me\/([A-Za-z0-9_]{4,})/.exec(config.bot.telegramUrl || '')?.[1];
+  const lines = [
+    phone ? ctx.t('contact.phoneLine', { phone }) : '',
+    username ? ctx.t('contact.telegramLine', { username }) : '',
+  ].join('');
+  await ctx.reply(ctx.t('contact.info', { phone, phoneLine: lines }), {
     parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
     ...contactKeyboard(),

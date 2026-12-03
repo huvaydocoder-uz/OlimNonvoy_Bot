@@ -70,12 +70,22 @@ export interface AppUser {
   longitude: number | null;
 }
 
+export type CardType = 'uzcard' | 'humo' | 'visa';
+
+/** Nonvoyning to'lov kartasi (admin panelda 3 tagacha). number — "8600 1234 5678 9012" */
+export interface PaymentCard {
+  number: string;
+  holder: string;
+  bank: string;
+  type: CardType;
+}
+
 export interface AppConfig {
   currency: 'UZS';
   paymentMethods: PaymentMethod[];
   bump: { product: Product; price: number } | null;
-  /** Kartaga o'tkazma rekvizitlari (admin panelda saqlangan bo'lsa) */
-  card?: { number: string; holder: string; bank: string } | null;
+  /** Kartaga o'tkazma rekvizitlari (admin panelda saqlangan bo'lsa), 3 tagacha */
+  cards?: PaymentCard[];
 }
 
 export interface CreateOrderPayload {

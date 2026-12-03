@@ -19,7 +19,8 @@
   "menuButton": "Katalog",
   "contact": {
     "info": "🍞 <b>Olim Nonvoy</b> — har kuni tandirdan yangi non.\n🚚 Toshkent bo'ylab yetkazib beramiz.{phoneLine}",
-    "phoneLine": "\n📞 Telefon: <b>{phone}</b>"
+    "phoneLine": "\n\n📞 Telefon: <b>{phone}</b>",
+    "telegramLine": "\n✈️ Telegram: @{username}"
   },
   "phone": {
     "saved": "✅ Telefon raqamingiz saqlandi: {phone}"
@@ -97,7 +98,8 @@
   },
   "unknown": "Buyurtma berish uchun «🍞 Katalog» tugmasini bosing 👇",
   "cardPayment": {
-    "instructions": "💳 <b>#{id} buyurtmani karta orqali to'lash</b>\n\n<b>{total} so'm</b>ni quyidagi kartaga o'tkazing:\n<code>{card}</code>{holder}{bank}\n\n📎 To'lovdan so'ng shu yerga <b>chek skrinshotini</b> yuboring — tekshirib, buyurtmani tasdiqlaymiz.\n<i>Nusxa olish uchun karta raqamini bosing.</i>",
+    "instructions": "💳 <b>#{id} buyurtmani karta orqali to'lash</b>\n\n<b>{total} so'm</b>ni quyidagi kartaga o'tkazing:\n\n{cards}\n\n📎 To'lovdan so'ng shu yerga <b>chek skrinshotini</b> yuboring (yoki ilovada «Chekni yuklash»ni bosing) — tekshirib, buyurtmani tasdiqlaymiz.\n<i>Nusxa olish uchun karta raqamini bosing.</i>",
+    "instructionsMany": "💳 <b>#{id} buyurtmani karta orqali to'lash</b>\n\n<b>{total} so'm</b>ni quyidagi kartalardan <b>istalgan biriga</b> o'tkazing:\n\n{cards}\n\n📎 To'lovdan so'ng shu yerga <b>chek skrinshotini</b> yuboring (yoki ilovada «Chekni yuklash»ni bosing) — tekshirib, buyurtmani tasdiqlaymiz.\n<i>Nusxa olish uchun karta raqamini bosing.</i>",
     "received": "✅ Chek qabul qilindi! <b>#{id}</b> buyurtma to'lovini tekshiryapmiz — odatda bir necha daqiqa.",
     "noOrder": "🤔 Karta orqali to'lov kutilayotgan buyurtma yo'q. Katalogda buyurtma bering va «Karta orqali»ni tanlang.",
     "approved": "✅ <b>#{id}</b> buyurtma to'lovi tasdiqlandi! Buyurtma tayyorlanmoqda — tez orada yetkazamiz.",

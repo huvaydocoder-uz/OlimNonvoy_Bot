@@ -47,7 +47,7 @@ module.exports = {
   // to'g'ri kiritgan har bir kishi admin bo'ladi (buyurtmalar va cheklar unga keladi)
   ownerTelegramId: null,
   // Aloqa ma'lumotlari berilganda shu yerga yoziladi (bo'sh bo'lsa — tugma va qator ko'rsatilmaydi)
-  contacts: { phone: '', telegramUrl: '', instagramUrl: '' },
+  contacts: { phone: '+998 90 996 51 61', telegramUrl: 'https://t.me/KATTAOLIM', instagramUrl: '' },
   categories: ['bread'],
   descriptions: {
     ru: {

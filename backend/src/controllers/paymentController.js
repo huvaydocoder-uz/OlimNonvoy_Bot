@@ -3,6 +3,7 @@
  */
 const { Markup } = require('telegraf');
 const config = require('../config/default');
+const bot = require('../core/bot');
 const { Order } = require('../models');
 const { markOrderPaid, findOrderAwaitingReceipt, formatReceiptCaption } = require('./cartController');
 const { t } = require('../utils/i18n');
@@ -73,22 +74,57 @@ async function receiveReceipt(ctx) {
     return;
   }
 
-  await order.update({ receiptFileId: fileId, paymentStatus: 'pending' });
-
-  // Chek barcha adminlarga (ADMIN_CHAT_ID / egasi va parol bilan kirgan adminlar)
-  const extra = { caption: formatReceiptCaption(order), parse_mode: 'HTML', ...receiptKeyboard(order.id) };
-  await Promise.all(
-    (await adminRecipients()).map(async (chatId) => {
-      try {
-        if (photo) await ctx.telegram.sendPhoto(chatId, fileId, extra);
-        else await ctx.telegram.sendDocument(chatId, fileId, extra);
-      } catch (error) {
-        logger.error(`Chek admin'ga yuborilmadi (#${order.id} → ${chatId}):`, error.message);
-      }
-    }),
-  );
+  await forwardReceiptToAdmins(order, { fileId, isPhoto: Boolean(photo) });
   await ctx.reply(ctx.t('cardPayment.received', { id: order.id }), { parse_mode: 'HTML' });
-  logger.info(`🧾 Buyurtma #${order.id}: chek qabul qilindi`);
 }
 
-module.exports = { preCheckout, successfulPayment, receiveReceipt, receiptKeyboard };
+/**
+ * Chekni barcha adminlarga (ADMIN_CHAT_ID / egasi va parol bilan kirgan adminlar) tasdiqlash tugmalari bilan yuborish
+ * va buyurtmaga biriktirish.
+ *  - bot orqali: { fileId, isPhoto } — Telegram'dagi fayl
+ *  - Mini App orqali: { buffer } — yuklangan rasm; birinchi adminga fayl sifatida yuboriladi,
+ *    Telegram bergan file_id qolganlariga va bazaga yoziladi (rasm serverda saqlanmaydi)
+ * @returns {Promise<boolean>} kamida bitta adminga yetib bordimi
+ */
+async function forwardReceiptToAdmins(order, { fileId = null, isPhoto = true, buffer = null }) {
+  const extra = { caption: formatReceiptCaption(order), parse_mode: 'HTML', ...receiptKeyboard(order.id) };
+  const recipients = await adminRecipients();
+  let telegramFileId = fileId;
+  let delivered = 0;
+
+  const send = (chatId, media) => (isPhoto ? bot.telegram.sendPhoto(chatId, media, extra) : bot.telegram.sendDocument(chatId, media, extra));
+
+  // Yuklangan rasm: file_id olinmaguncha adminlarga birma-bir urinamiz
+  const rest = [...recipients];
+  while (!telegramFileId && buffer && rest.length) {
+    const chatId = rest.shift();
+    try {
+      const message = await send(chatId, { source: buffer, filename: `chek-${order.id}.jpg` });
+      telegramFileId = message.photo?.[message.photo.length - 1]?.file_id ?? message.document?.file_id ?? null;
+      delivered += 1;
+    } catch (error) {
+      logger.error(`Chek admin'ga yuborilmadi (#${order.id} → ${chatId}):`, error.message);
+    }
+  }
+
+  if (telegramFileId) {
+    const results = await Promise.all(
+      rest.map((chatId) =>
+        send(chatId, telegramFileId).then(
+          () => true,
+          (error) => {
+            logger.error(`Chek admin'ga yuborilmadi (#${order.id} → ${chatId}):`, error.message);
+            return false;
+          },
+        ),
+      ),
+    );
+    delivered += results.filter(Boolean).length;
+    await order.update({ receiptFileId: telegramFileId, paymentStatus: 'pending' });
+  }
+
+  logger.info(`🧾 Buyurtma #${order.id}: chek qabul qilindi (${delivered}/${recipients.length} adminga)`);
+  return Boolean(telegramFileId);
+}
+
+module.exports = { preCheckout, successfulPayment, receiveReceipt, receiptKeyboard, forwardReceiptToAdmins };
