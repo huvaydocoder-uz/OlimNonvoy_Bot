@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Nonvoyning to'lov kartasi — plastik karta ko'rinishida (KATTA OLIM).
+ * Nonvoyning to'lov kartasi — plastik karta ko'rinishida (NON MUQADDAS).
  *  - PlasticCard  — bitta karta: tandir rangidagi gradient, chip, katta raqam, egasi, Uzcard / Humo / Visa belgisi
  *  - CardCarousel — 1–3 karta: surib almashtiriladi (scroll-snap), keyingi karta chetidan ko'rinib turadi, nuqtalar
  * O'lchamlar konteyner kengligiga bog'liq (cqw) — karta har qanday ekranda bir xil proporsiyada.
@@ -107,11 +107,11 @@ export function PlasticCard({
           {/* Yuqori qator: brend va to'lov tizimi */}
           <span className="flex items-start justify-between gap-[3cqw]">
             <span className="min-w-0">
-              <span className="block text-[8.6cqw] leading-[0.9] font-extrabold tracking-[-0.02em] [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">
-                KATTA OLIM
+              <span className="block text-[7.6cqw] leading-[0.9] font-extrabold tracking-[-0.02em] [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">
+                NON MUQADDAS
               </span>
               <span className="mt-[1.4cqw] block text-[3cqw] font-medium tracking-[0.18em] text-white/70 uppercase">
-                Olim Nonvoy
+                Tandir noni
               </span>
             </span>
             <span className="shrink-0 pt-[0.6cqw] text-white/95">
@@ -131,7 +131,7 @@ export function PlasticCard({
             </span>
             <span className="mt-[4cqw] flex items-end justify-between gap-[3cqw]">
               <span className="min-w-0 truncate text-[3.8cqw] font-semibold tracking-[0.08em] uppercase">
-                {card.holder || 'Olim Nonvoy'}
+                {card.holder || 'Non Muqaddas'}
               </span>
               {card.bank && (
                 <span className="max-w-[45%] shrink-0 truncate text-[3cqw] font-medium tracking-[0.12em] text-white/70 uppercase">

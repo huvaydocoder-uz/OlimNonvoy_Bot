@@ -1,5 +1,5 @@
 /**
- * Do'kon brendi: Olim Nonvoy — src/config/brands/olim.ts (ranglar, rasmlar, bot nomi).
+ * Do'kon brendi: Non Muqaddas — src/config/brands/olim.ts (ranglar, rasmlar, bot nomi).
  */
 import type { BrandConfig } from './brandTypes';
 import { olim } from './brands/olim';

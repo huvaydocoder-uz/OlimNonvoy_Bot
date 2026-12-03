@@ -3,7 +3,7 @@
 /**
  * Buyurtma qabul qilinganda — to'liq ekran.
  *  - Naqd: "Rahmat!", buyurtma raqami va summa
- *  - Kartaga o'tkazma: summa, nonvoy kartalari (KATTA OLIM plastik karta, 3 tagacha — surib almashtiriladi),
+ *  - Kartaga o'tkazma: summa, nonvoy kartalari (NON MUQADDAS plastik karta, 3 tagacha — surib almashtiriladi),
  *    raqamni nusxalash va "Chekni yuklash" — skrinshot shu yerning o'zida adminlarga yuboriladi.
  *    Zaxira yo'l: "Botda yuborish" (bot chatida rekvizitlar bilan xabar bor).
  * Profildagi buyurtmalar tarixidan ham ochiladi (to'lanmagan karta buyurtmasi uchun).

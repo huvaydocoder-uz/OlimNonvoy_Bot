@@ -1,6 +1,6 @@
-# 🍞 Olim Nonvoy — Telegram bot + Mini App
+# 🍞 Non Muqaddas — Telegram bot + Mini App
 
-Olim Nonvoy (Toshkent) uchun Telegram bot va Telegram Mini App: tandir noni katalogi, savatcha, xaritada manzil,
+Non Muqaddas (Toshkent) uchun Telegram bot va Telegram Mini App: tandir noni katalogi, savatcha, xaritada manzil,
 naqd yoki kartaga o'tkazma bilan buyurtma, admin panel. Standart til — o'zbek (foydalanuvchi rus tiliga o'tishi mumkin).
 
 - Bot: [@non_muqaddas_bot](https://t.me/non_muqaddas_bot)
@@ -29,7 +29,8 @@ buyurtmalarni oladi va admin panelni Telegram ichida ochadi; `/logout` — chiqi
 buyurtmalar tarixi, profil. Telegram to'liq ekran rejimiga ("Open" tugmasi) moslashgan.
 
 ## Brendni o'zgartirish
-- Mahsulotlar (birinchi ishga tushishda bazaga yoziladi), kontaktlar, bot tavsifi — `backend/src/brands/olim.js`
+- Bot nomi, tavsifi va qisqa tavsifi — faqat @BotFather'da (kod ularga tegmaydi)
+- Mahsulotlar (birinchi ishga tushishda bazaga yoziladi), kontaktlar — `backend/src/brands/olim.js`
 - Ranglar, rasmlar, stories — `frontend/src/config/brands/olim.ts`, rasmlar `frontend/public/brands/olim/`
 - Matnlar — `backend/src/locales/*.json`, `frontend/src/locales/*.json`
 - Ishga tushgandan keyin narx/rasm/mahsulotlarni admin paneldan o'zgartirish qulayroq

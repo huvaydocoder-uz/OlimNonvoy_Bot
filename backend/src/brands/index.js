@@ -1,5 +1,5 @@
 /**
- * Do'kon brendi: Olim Nonvoy (src/brands/olim.js — mahsulotlar, kontaktlar, bot tavsifi).
+ * Do'kon brendi: Non Muqaddas (src/brands/olim.js — mahsulotlar, kontaktlar).
  */
 // BRAND .env dan ham o'qilishi uchun (config'dan oldin talab qilinishi mumkin)
 require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });

@@ -5,7 +5,7 @@
     "changed": "✅ Til o'zgartirildi: O'zbekcha 🇺🇿"
   },
   "start": {
-    "welcome": "Assalomu alaykum, <b>{name}</b>! 👋\n\n🍞 <b>Olim Nonvoy</b> — har kuni tandirdan yangi non.\nPatir va kunjutli bulochkalar — issiq holda, Toshkent bo'ylab yetkazib beramiz.",
+    "welcome": "Assalomu alaykum, <b>{name}</b>! 👋\n\n🍞 <b>Non Muqaddas</b> — har kuni tandirdan yangi non.\nPatir va kunjutli bulochkalar — issiq holda, Toshkent bo'ylab yetkazib beramiz.",
     "openMenu": "Katalogni ochish uchun tugmani bosing 👇"
   },
   "buttons": {
@@ -18,7 +18,7 @@
   },
   "menuButton": "Katalog",
   "contact": {
-    "info": "🍞 <b>Olim Nonvoy</b> — har kuni tandirdan yangi non.\n🚚 Toshkent bo'ylab yetkazib beramiz.{phoneLine}",
+    "info": "🍞 <b>Non Muqaddas</b> — har kuni tandirdan yangi non.\n🚚 Toshkent bo'ylab yetkazib beramiz.{phoneLine}",
     "phoneLine": "\n\n📞 Telefon: <b>{phone}</b>",
     "telegramLine": "\n✈️ Telegram: @{username}"
   },
@@ -57,7 +57,7 @@
   },
   "invoice": {
     "title": "Buyurtma #{id}",
-    "description": "Olim Nonvoy: {count} ta mahsulot",
+    "description": "Non Muqaddas: {count} ta mahsulot",
     "label": "Buyurtma uchun to'lov"
   },
   "admin": {
@@ -80,7 +80,7 @@
     "chatId": "🆔 Bu chat ID si: <code>{id}</code>\nBuyurtmalar shu yerga tushishi uchun uni serverdagi <b>ADMIN_CHAT_ID</b> ga yozing.",
     "map": "🗺 Xarita",
     "openMap": "Yandex Xaritalarda ochish",
-    "panelText": "⚙️ Olim Nonvoy admin paneli: mahsulotlar, narxlar, rasmlar, buyurtmalar va statistika.\nTugmani bosing — Telegram ichida parolsiz ochiladi.",
+    "panelText": "⚙️ Non Muqaddas admin paneli: mahsulotlar, narxlar, rasmlar, buyurtmalar va statistika.\nTugmani bosing — Telegram ichida parolsiz ochiladi.",
     "panelButton": "⚙️ Admin panelni ochish",
     "panelGroup": "⚙️ Admin panel bot bilan shaxsiy chatda ochiladi — tugmani bosing.",
     "panelDenied": "⛔ Admin panel faqat do'kon egasi uchun.\nSizning Telegram ID: {id}",

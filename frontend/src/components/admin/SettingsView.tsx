@@ -2,7 +2,7 @@
 
 /**
  * Sozlamalar: kartaga o'tkazma uchun nonvoy kartalari — 3 tagacha (Uzcard / Humo / Visa).
- * Har bir karta mijozga qanday ko'rinishi (KATTA OLIM plastik karta) shu yerning o'zida ko'rinib turadi.
+ * Har bir karta mijozga qanday ko'rinishi (NON MUQADDAS plastik karta) shu yerning o'zida ko'rinib turadi.
  * Kamida bitta karta saqlansa — Mini App'da "Karta orqali" to'lov usuli paydo bo'ladi; hammasi o'chirilsa — yashiriladi.
  */
 import { at } from '@/lib/adminLang';
@@ -207,7 +207,7 @@ export function SettingsView() {
             <Input
               id={`card-holder-${card.key}`}
               label={at('Получатель (как на карте)', 'Qabul qiluvchi (kartadagidek)')}
-              placeholder="OLIM KARIMOV"
+              placeholder="ISM FAMILIYA"
               value={card.holder}
               maxLength={60}
               onChange={(event) => update(index, { holder: event.target.value })}

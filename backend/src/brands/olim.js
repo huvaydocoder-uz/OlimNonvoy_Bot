@@ -1,5 +1,5 @@
 /**
- * Olim Nonvoy — tandir noni va bulochkalar (Toshkent). BRAND=olim.
+ * Non Muqaddas — tandir noni va bulochkalar (Toshkent). BRAND=olim.
  * Narxlar — admin panelda o'zgartiriladi (Товары → mahsulot → Цена).
  */
 const img = (name) => `/brands/olim/products/${name}.jpg`;
@@ -39,7 +39,7 @@ const products = [
 
 module.exports = {
   id: 'olim',
-  shopName: 'Olim Nonvoy',
+  shopName: 'Non Muqaddas',
   // Hamma narsa o'zbekcha; til so'ralmaydi — xohlagan mijoz "🌐 Tilni o'zgartirish" yoki /lang bilan rus tiliga o'tadi
   defaultLanguage: 'uz',
   askLanguageOnStart: false,
@@ -49,16 +49,7 @@ module.exports = {
   // Aloqa ma'lumotlari berilganda shu yerga yoziladi (bo'sh bo'lsa — tugma va qator ko'rsatilmaydi)
   contacts: { phone: '+998 90 996 51 61', telegramUrl: 'https://t.me/KATTAOLIM', instagramUrl: '' },
   categories: ['bread'],
-  descriptions: {
-    ru: {
-      short: 'Свежий хлеб из тандыра с доставкой по Ташкенту.',
-      full: 'Olim Nonvoy — горячий патир и булочки из тандыра каждый день. Закажите в каталоге — привезём по Ташкенту.',
-    },
-    uz: {
-      short: "Tandirdan yangi non — Toshkent bo'ylab yetkazib beramiz.",
-      full: "Olim Nonvoy — har kuni tandirdan issiq patir va bulochkalar. Katalogdan buyurtma bering — Toshkent bo'ylab yetkazamiz.",
-    },
-  },
+  // Bot nomi va tavsiflari — BotFather'da (do'kon egasi o'zi yozadi), kod ularni o'zgartirmaydi
   // Barcha matnlar: src/locales/*.json
   locales: { uz: {}, ru: {} },
   products,
