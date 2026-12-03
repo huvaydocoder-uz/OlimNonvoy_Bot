@@ -4,6 +4,7 @@
  */
 const config = require('../config/default');
 const bot = require('./bot');
+const logger = require('../utils/logger');
 const { t, DEFAULT_LANGUAGE } = require('../utils/i18n');
 const { webAppUrl } = require('../utils/keyboards');
 const { setupCommands } = require('../utils/commands');
@@ -19,10 +20,17 @@ async function configureBotProfile() {
 
   // Bot profilidagi tavsif (chat ochilganda ko'rinadi) — brend faylidan; standart tildagisi language_code'siz
   const { descriptions } = config.brand;
+  // Har biri alohida: bitta xato (masalan, Telegram rate limit) qolgan tavsiflarni to'xtatib qo'ymasin
   for (const [lang, text] of Object.entries(descriptions)) {
     const extra = lang === DEFAULT_LANGUAGE ? {} : { language_code: lang };
-    await bot.telegram.callApi('setMyShortDescription', { short_description: text.short, ...extra });
-    await bot.telegram.callApi('setMyDescription', { description: text.full, ...extra });
+    for (const [method, payload] of [
+      ['setMyShortDescription', { short_description: text.short }],
+      ['setMyDescription', { description: text.full }],
+    ]) {
+      await bot.telegram
+        .callApi(method, { ...payload, ...extra })
+        .catch((error) => logger.warn(`${method} (${lang}) o'rnatilmadi:`, error.message));
+    }
   }
 }
 
